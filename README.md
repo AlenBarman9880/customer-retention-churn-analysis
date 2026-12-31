@@ -72,9 +72,9 @@ streamlit run app/streamlit_app.py
 
 `prepare_app_data.py` is only for local regeneration of the minimized app input from `data/processed/phase3_targeting_decisions.csv`; it requires the full processed Phase 3 outputs and is not needed by a public deployment. The app itself reads only the included minimized lookup and aggregate reports, never the raw workbook. Slider changes recalculate the policies from saved customer features and probabilities. Default assumptions reproduce the audited Phase 3 results.
 
-### Streamlit Community Cloud preparation
+### Streamlit Community Cloud deployment
 
-No repository has been initialized, committed, pushed, or deployed. Include only these app/runtime files in the public GitHub repository:
+The public GitHub repository is [AlenBarman9880/customer-retention-churn-analysis](https://github.com/AlenBarman9880/customer-retention-churn-analysis), and it already contains the required app runtime files:
 
 - `app/streamlit_app.py`
 - `app/data/phase3_lookup.csv` (minimized, derived, label-free lookup input)
@@ -82,12 +82,12 @@ No repository has been initialized, committed, pushed, or deployed. Include only
 - `outputs/phase3_metrics.json` and `outputs/phase3_business_report.json` (aggregate model/calibration and policy context)
 - `requirements.txt`, `README.md`, and `.gitignore`
 
-Do not include `data/raw/`, any `data/processed/` files, full Phase 3 decision/prediction files, `.env` files, or secrets. These listed files are sufficient for the app entry point and imports.
+The listed runtime files are sufficient for the app entry point and imports. Keep `data/raw/`, `data/processed/`, full Phase 3 decision/prediction files, `.env` files, and secrets out of the public deployment repository.
 
-Manual deployment steps after you create and authorize a GitHub repository:
+To deploy the existing repository:
 
-1. Add only the listed files and push them to the repository's default branch.
-2. In Streamlit Community Cloud, create a new app, select that repository and branch, and set the app file path to `app/streamlit_app.py`.
-3. Deploy, wait for its health check, and open the provided URL to verify the sliders and lookup behavior.
+1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) and authorize access to the GitHub account/repository if prompted.
+2. Choose **Create app** (or **Deploy an app**), select `AlenBarman9880/customer-retention-churn-analysis`, choose its `main` branch, and set the app file path to `app/streamlit_app.py`.
+3. Deploy the app, wait for startup, then open the URL Streamlit provides and verify the policy comparison, assumption controls, and customer lookup.
 
-Deployment has not been performed and no public URL has been verified.
+Deployment is still pending; no public Streamlit URL has been verified. The detailed development log is maintained locally in `PROGRESS_LOG.md` and is not part of the public deployment repository.
