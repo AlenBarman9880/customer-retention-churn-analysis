@@ -10,6 +10,13 @@ Phase 2 adds a chronological 90-day churn backtest with two fixed cutoff dates. 
 
 Phase 3 fits on the 2010 cohort, evaluates on the held-out 2011 cohort, and estimates budget-constrained targeting results. Phase 4 is a Streamlit dashboard over saved Phase 3 outputs; it does not fit a model or load raw transactions.
 
+## Live Dashboard
+
+**[Open Customer Retention & Churn Analysis Dashboard](https://customer-retention-lab-311226.streamlit.app/)**
+
+The interactive dashboard supports customer-level churn lookup,
+retention policy comparison, and configurable campaign assumptions.
+
 ## Public app quick start
 
 ```bash
