@@ -1,0 +1,120 @@
+{
+  "evaluation_cohort": {
+    "cutoff": "2011-06-30",
+    "customers": 1966,
+    "positive_churn_labels": 794,
+    "prevalence": 0.40386571719226855
+  },
+  "no_skill_pr_auc_reference": 0.40386571719226855,
+  "models": {
+    "rfm_baseline": {
+      "pr_auc_average_precision": 0.5916533267799773,
+      "roc_auc": 0.7011889512641741,
+      "brier_score": 0.21372513691912223
+    },
+    "logistic_regression": {
+      "pr_auc_average_precision": 0.6307777485464435,
+      "roc_auc": 0.7514883383052071,
+      "brier_score": 0.22194667413190278
+    }
+  },
+  "calibration": {
+    "rfm_baseline": {
+      "heldout_prevalence": 0.40386571719226855,
+      "mean_predicted_probability": 0.377457250221233,
+      "average_prediction_bias": -0.02640846697103555,
+      "overall_direction": "underpredicts",
+      "quantile_bins": 10,
+      "max_absolute_bin_gap": 0.11025879359493035,
+      "bin_observed_fractions": [
+        0.08629441624365482,
+        0.18781725888324874,
+        0.2755102040816326,
+        0.39086294416243655,
+        0.4030612244897959,
+        0.4873096446700508,
+        0.44387755102040816,
+        0.5329949238578681,
+        0.5353535353535354,
+        0.6974358974358974
+      ],
+      "bin_mean_predictions": [
+        0.1241938298800714,
+        0.18016948599021188,
+        0.23196031939438447,
+        0.2806041505675062,
+        0.33253452312399623,
+        0.3868478141237071,
+        0.4441851683598058,
+        0.5129134526811092,
+        0.588042898000994,
+        0.6946441925632277
+      ],
+      "interpretation": "Use the reliability chart and Brier score to judge probability quality; no evaluation-based recalibration was performed."
+    },
+    "logistic_regression": {
+      "heldout_prevalence": 0.40386571719226855,
+      "mean_predicted_probability": 0.2617499943749489,
+      "average_prediction_bias": -0.14211572281731966,
+      "overall_direction": "underpredicts",
+      "quantile_bins": 10,
+      "max_absolute_bin_gap": 0.24478161920220773,
+      "bin_observed_fractions": [
+        0.050761421319796954,
+        0.09644670050761421,
+        0.2755102040816326,
+        0.29441624365482233,
+        0.39285714285714285,
+        0.4416243654822335,
+        0.5663265306122449,
+        0.6040609137055838,
+        0.6173469387755102,
+        0.700507614213198
+      ],
+      "bin_mean_predictions": [
+        0.0001332288454866129,
+        0.005104841407273327,
+        0.030728584879424908,
+        0.08227948820034436,
+        0.16219649929687946,
+        0.2550858667789852,
+        0.3631766575098941,
+        0.47621382432537324,
+        0.5750813655724131,
+        0.6679269124651841
+      ],
+      "interpretation": "Use the reliability chart and Brier score to judge probability quality; no evaluation-based recalibration was performed."
+    }
+  },
+  "training_provenance": {
+    "model_fit_rows": 2016,
+    "preprocessing_fit_rows": 2016,
+    "training_cutoff": "2010-06-30",
+    "evaluation_labels_used_for_fit": false,
+    "evaluation_labels_accessed_after_predictions_and_targeting": true
+  },
+  "model_specification": {
+    "features": [
+      "Recency",
+      "TotalQuantity",
+      "OrderCount",
+      "AverageOrderValue",
+      "TotalSpend",
+      "Last90DaySpend",
+      "Country"
+    ],
+    "preprocessing": {
+      "numeric": "training median imputation then standard scaling",
+      "categorical": "training most-frequent imputation then one-hot; unseen categories ignored"
+    },
+    "model": "L2-regularized logistic regression",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "class_weight": null,
+    "threshold": null,
+    "training_function_parameters": [
+      "training_data"
+    ]
+  },
+  "baseline_specification": "Training-only 10th/90th percentile clipped scaling creates RFM risk rank = 0.50*Recency + 0.25*(1-Frequency) + 0.25*(1-Last90DaySpend); a one-variable logistic mapping fitted on training data converts rank to probability."
+}

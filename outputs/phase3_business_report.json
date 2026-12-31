@@ -1,0 +1,66 @@
+{
+  "currency": "GBP",
+  "policy_assumptions": {
+    "currency": "GBP (sterling)",
+    "offer_cost_gbp": 15.0,
+    "gross_margin": 0.3,
+    "save_rate_assumption": 0.25,
+    "expected_spend_basis": "customer net spend during 90 calendar days ending at cutoff",
+    "budget_rule": "fixed quarterly campaign budget equals 10% of eligible evaluation customers times GBP 15 per offer; floor customer capacity",
+    "positive_expected_value_required": "Policy C only",
+    "outcome_labels_used_for_decisions": false,
+    "financial_values_are_estimates": true
+  },
+  "worked_expected_value_example": {
+    "customer_id": 12347.0,
+    "probability_of_churn": 0.21630384335216368,
+    "last_90_day_spend_gbp": 1018.77,
+    "expected_value_gbp": 1.527289986891283,
+    "calculation": "P(churn) x 0.25 x 0.30 x last-90-day spend - 15 GBP"
+  },
+  "policy_comparison": [
+    {
+      "policy": "A_Recency",
+      "customers_targeted": 196,
+      "campaign_cost_gbp": 2940.0,
+      "expected_revenue_saved_gbp": 6515.190602775359,
+      "expected_net_profit_gbp": -985.4428191673923,
+      "roi": -0.3351846323698613,
+      "budget_gbp": 2940.0,
+      "budget_utilisation": 1.0,
+      "eligible_customers": 1966,
+      "budget_capacity_customers": 196
+    },
+    {
+      "policy": "B_ChurnProbability",
+      "customers_targeted": 196,
+      "campaign_cost_gbp": 2940.0,
+      "expected_revenue_saved_gbp": 7755.250013931813,
+      "expected_net_profit_gbp": -613.4249958204564,
+      "roi": -0.20864795776206,
+      "budget_gbp": 2940.0,
+      "budget_utilisation": 1.0,
+      "eligible_customers": 1966,
+      "budget_capacity_customers": 196
+    },
+    {
+      "policy": "C_ExpectedNetValue",
+      "customers_targeted": 196,
+      "campaign_cost_gbp": 2940.0,
+      "expected_revenue_saved_gbp": 18549.047765890555,
+      "expected_net_profit_gbp": 2624.7143297671655,
+      "roi": 0.8927599761112808,
+      "budget_gbp": 2940.0,
+      "budget_utilisation": 1.0,
+      "eligible_customers": 1966,
+      "budget_capacity_customers": 196
+    }
+  ],
+  "recommendation": [
+    "Under the stated assumptions, Policy C_ExpectedNetValue has the highest estimated net profit (GBP 2,624.71) among the three constrained policies, so it is the preferred pilot ranking.",
+    "These are model-based estimates, not realised savings: the 25% save rate is assumed, offers cost GBP 15, and no causal treatment effect is observed in this dataset.",
+    "The held-out cohort is one historical quarter and probability quality is limited by the reported calibration results, so validate with a controlled offer experiment before committing spend."
+  ],
+  "actual_treatment_profit_available": false,
+  "statement": "Expected revenue saved and expected net profit are estimates; actual treatment effects are unavailable."
+}
